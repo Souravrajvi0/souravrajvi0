@@ -17,7 +17,10 @@ I build backends end-to-end — distributed systems, LLM gateways, middleware au
 
 **Security research & hardening**
 
-- [**ZOO-Project/ZOO-Project**](https://github.com/ZOO-Project/ZOO-Project) — **Reporter**, [GHSA-c93j-j5cw-8frc](https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-c93j-j5cw-8frc) (**High**, CVSS 7.5): pre-auth stack buffer overflow via oversized `Cookie: ID=` on OGC API requests (unauthenticated remote DoS). Patched upstream in [`fdaa54d`](https://github.com/ZOO-Project/ZOO-Project/commit/fdaa54da4cec56d892defc990661d40e987d1f0e). Filed: OGC JSON via unsafe `printf` + Python `outputs` type confusion (worker crash / CWE-134) ([#173](https://github.com/ZOO-Project/ZOO-Project/issues/173)). Open fixes: JSON null execution inputs ([#169](https://github.com/ZOO-Project/ZOO-Project/pull/169)), int64 LiteralData outputs ([#171](https://github.com/ZOO-Project/ZOO-Project/pull/171)).
+- [**ZOO-Project/ZOO-Project**](https://github.com/ZOO-Project/ZOO-Project) — **Reporter** on two GitHub Security Advisories:
+  - [GHSA-6qcq-4gwx-472q](https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-6qcq-4gwx-472q) (**High**): SQL injection in OGC API `GET /jobs` query filters (`processid`, `status`, `minDuration`/`maxDuration`, `datetime`) when built with `RELY_ON_DB` — bypass `user_id` scoping, cross-user job list / boolean oracle; empty filter → worker `SIGSEGV` (CWE-89). Patched [`c5213ce`](https://github.com/ZOO-Project/ZOO-Project/commit/c5213ce).
+  - [GHSA-c93j-j5cw-8frc](https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-c93j-j5cw-8frc) (**High**, CVSS 7.5): pre-auth stack buffer overflow via oversized `Cookie: ID=` (remote DoS). Patched [`fdaa54d`](https://github.com/ZOO-Project/ZOO-Project/commit/fdaa54da4cec56d892defc990661d40e987d1f0e).
+  - Also filed OGC JSON unsafe `printf` / Python `outputs` type confusion ([#173](https://github.com/ZOO-Project/ZOO-Project/issues/173)). Open fixes: ([#169](https://github.com/ZOO-Project/ZOO-Project/pull/169)), ([#171](https://github.com/ZOO-Project/ZOO-Project/pull/171)).
 - [**istSOS/istSOS4**](https://github.com/istSOS/istSOS4) — Filed: shipped default `SECRET_KEY` in `.env.example` / install docs enables JWT forgery when `AUTHORIZATION=1` ([#270](https://github.com/istSOS/istSOS4/issues/270)).
 
 **LLM platforms**
